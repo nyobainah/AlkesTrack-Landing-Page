@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlkesTrack — Kelola Sertifikasi Alat Kesehatan Anda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f1a12;
+    --ink-2: #2d3d31;
+    --ink-3: #5a6b5e;
+    --ink-4: #8fa394;
+    --cream: #f5f2ec;
+    --cream-2: #ede9e1;
+    --cream-3: #e3ddd3;
+    --green: #1a6b3c;
+    --green-2: #2a8a50;
+    --green-light: #d4eddd;
+    --green-pale: #eef7f1;
+    --amber: #c17f2a;
+    --red: #c0392b;
+    --red-pale: #fdf0ef;
+    --r: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    background: rgba(245,242,236,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream-3);
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--green); letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--ink); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 14px; color: var(--ink-3); text-decoration: none;
+    font-weight: 400; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--green); color: #fff !important;
+    padding: 8px 20px; border-radius: 50px;
+    font-weight: 500 !important; font-size: 14px !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--green-2) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(26,107,60,.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(26,107,60,.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: .3;
+    background-image:
+      linear-gradient(var(--cream-3) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cream-3) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 760px; text-align: center;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-pale); border: 1px solid var(--green-light);
+    color: var(--green); border-radius: 50px;
+    font-size: 13px; font-weight: 500;
+    padding: 5px 14px; margin-bottom: 32px;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  h1 em {
+    font-style: italic; color: var(--green);
+    font-weight: 300;
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--ink-3); line-height: 1.6;
+    max-width: 560px; margin: 0 auto 40px;
+    font-weight: 300;
+  }
+  .hero-cta-group {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+  .btn-primary {
+    background: var(--green); color: #fff;
+    padding: 14px 28px; border-radius: 50px;
+    font-size: 15px; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: transform .15s, background .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-2); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    padding: 14px 28px; border-radius: 50px;
+    font-size: 15px; font-weight: 400;
+    border: 1.5px solid var(--cream-3); cursor: pointer;
+    transition: border-color .2s, transform .15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--ink-4); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--green); letter-spacing: -1px; line-height: 1;
+  }
+  .hero-stat-label { font-size: 12px; color: var(--ink-4); margin-top: 4px; }
+  .stat-divider { width: 1px; background: var(--cream-3); }
+
+  /* ── PROBLEM ── */
+  .section { padding: 96px 40px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 12px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--ink-4);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700; letter-spacing: -1.5px;
+    line-height: 1.1; color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px; color: var(--ink-3);
+    max-width: 520px; line-height: 1.6; font-weight: 300;
+  }
+
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 56px;
+    border-radius: var(--r); overflow: hidden;
+    border: 1px solid var(--cream-3);
+  }
+  .problem-card {
+    background: var(--cream-2); padding: 32px 28px;
+  }
+  .problem-card:nth-child(odd) { border-right: 1px solid var(--cream-3); }
+  .problem-card:nth-child(1), .problem-card:nth-child(2) { border-bottom: 1px solid var(--cream-3); }
+  .problem-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--red-pale); border: 1px solid rgba(192,57,43,.15);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .problem-icon svg { width: 18px; height: 18px; stroke: var(--red); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .problem-title { font-size: 15px; font-weight: 500; margin-bottom: 8px; color: var(--ink); }
+  .problem-desc { font-size: 14px; color: var(--ink-3); line-height: 1.6; }
+
+  /* ── FEATURES ── */
+  .features-bg { background: var(--ink); }
+  .features-bg .section-tag { color: rgba(255,255,255,.35); }
+  .features-bg .section-title { color: #fff; }
+  .features-bg .section-sub { color: rgba(255,255,255,.5); }
+
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 56px;
+  }
+  .feature-card {
+    background: #1a2420; padding: 36px 28px;
+    border-radius: 2px;
+    transition: background .2s;
+  }
+  .feature-card:first-child { border-radius: 12px 2px 2px 12px; }
+  .feature-card:last-child { border-radius: 2px 12px 12px 2px; }
+  .feature-card:hover { background: #1f2e28; }
+  .feature-num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px; font-weight: 700;
+    color: rgba(26,107,60,.4); line-height: 1;
+    margin-bottom: 20px; letter-spacing: -2px;
+  }
+  .feature-title { font-size: 18px; font-weight: 500; color: #fff; margin-bottom: 10px; }
+  .feature-desc { font-size: 14px; color: rgba(255,255,255,.45); line-height: 1.7; }
+  .feature-tag {
+    display: inline-block; margin-top: 20px;
+    font-size: 12px; padding: 4px 12px; border-radius: 50px;
+    background: rgba(26,107,60,.2); color: #5dca8a;
+    border: 1px solid rgba(26,107,60,.3);
+  }
+
+  /* ── DASHBOARD PREVIEW ── */
+  .preview-section { background: var(--cream-2); }
+  .preview-wrap {
+    margin-top: 56px;
+    background: #fff;
+    border: 1px solid var(--cream-3);
+    border-radius: 16px; overflow: hidden;
+  }
+  .preview-bar {
+    background: var(--cream); padding: 12px 20px;
+    border-bottom: 1px solid var(--cream-3);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .preview-title-bar {
+    flex: 1; text-align: center;
+    font-size: 12px; color: var(--ink-4);
+  }
+  .preview-body { padding: 24px; }
+  .preview-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-bottom: 24px;
+  }
+  .pstat {
+    background: var(--cream); border: 1px solid var(--cream-3);
+    border-radius: 10px; padding: 16px;
+  }
+  .pstat-label { font-size: 11px; color: var(--ink-4); margin-bottom: 6px; }
+  .pstat-val { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700; letter-spacing: -1px; line-height: 1; }
+  .pstat-sub { font-size: 11px; margin-top: 4px; }
+  .preview-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .preview-table th {
+    text-align: left; color: var(--ink-4); font-weight: 400;
+    padding: 0 12px 10px 0; border-bottom: 1px solid var(--cream-3);
+    font-size: 12px;
+  }
+  .preview-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--cream-3); color: var(--ink-2); }
+  .preview-table tr:last-child td { border-bottom: none; }
+  .pill {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    font-weight: 500; white-space: nowrap;
+  }
+  .pill-red { background: var(--red-pale); color: var(--red); }
+  .pill-amber { background: #fef8ee; color: var(--amber); }
+  .pill-green { background: var(--green-pale); color: var(--green); }
+
+  /* ── STAKEHOLDERS ── */
+  .who-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-top: 56px;
+  }
+  .who-card {
+    background: #fff; border: 1px solid var(--cream-3);
+    border-radius: 14px; padding: 28px 24px;
+    transition: transform .2s, border-color .2s;
+  }
+  .who-card:hover { transform: translateY(-3px); border-color: var(--cream-3); }
+  .who-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--green-pale); border: 1px solid var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .who-icon svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .who-title { font-size: 16px; font-weight: 500; margin-bottom: 8px; color: var(--ink); }
+  .who-desc { font-size: 13px; color: var(--ink-3); line-height: 1.65; }
+  .who-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .who-list li {
+    font-size: 13px; color: var(--ink-3);
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .who-list li::before {
+    content: ''; display: block; width: 5px; height: 5px;
+    border-radius: 50%; background: var(--green);
+    flex-shrink: 0; margin-top: 6px;
+  }
+
+  /* ── WAITLIST ── */
+  .waitlist-section { background: var(--green); overflow: hidden; position: relative; }
+  .waitlist-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 90% 50%, rgba(255,255,255,.06) 0%, transparent 60%);
+  }
+  .waitlist-section .section-tag { color: rgba(255,255,255,.4); }
+  .waitlist-section .section-title { color: #fff; }
+  .waitlist-section .section-sub { color: rgba(255,255,255,.65); max-width: 480px; }
+
+  .waitlist-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+  .waitlist-form-wrap { background: #fff; border-radius: 16px; padding: 32px; }
+  .form-title { font-size: 18px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .form-sub { font-size: 13px; color: var(--ink-3); margin-bottom: 24px; }
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 12px; color: var(--ink-3); margin-bottom: 5px; display: block; font-weight: 500; }
+  .form-input {
+    width: 100%; padding: 10px 14px;
+    border: 1.5px solid var(--cream-3); border-radius: 8px;
+    font-size: 14px; font-family: inherit; color: var(--ink);
+    background: var(--cream); outline: none;
+    transition: border-color .2s;
+  }
+  .form-input:focus { border-color: var(--green); background: #fff; }
+  .form-select {
+    width: 100%; padding: 10px 14px;
+    border: 1.5px solid var(--cream-3); border-radius: 8px;
+    font-size: 14px; font-family: inherit; color: var(--ink);
+    background: var(--cream); outline: none; cursor: pointer;
+    transition: border-color .2s; appearance: none;
+  }
+  .form-select:focus { border-color: var(--green); }
+  .form-submit {
+    width: 100%; padding: 13px;
+    background: var(--green); color: #fff;
+    border: none; border-radius: 8px;
+    font-size: 15px; font-weight: 500; font-family: inherit;
+    cursor: pointer; margin-top: 6px;
+    transition: background .2s;
+  }
+  .form-submit:hover { background: var(--green-2); }
+  .form-note { font-size: 11px; color: var(--ink-4); text-align: center; margin-top: 12px; }
+
+  .waitlist-benefits { display: flex; flex-direction: column; gap: 24px; }
+  .wb-item { display: flex; gap: 14px; align-items: flex-start; }
+  .wb-num {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 700;
+    color: rgba(255,255,255,.3); line-height: 1;
+    flex-shrink: 0; width: 28px;
+  }
+  .wb-title { font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+  .wb-desc { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); padding: 48px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Fraunces', serif; font-size: 20px;
+    font-weight: 700; color: var(--green);
+  }
+  .footer-note { font-size: 13px; color: rgba(255,255,255,.3); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,.35); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: rgba(255,255,255,.7); }
+
+  /* ── SUCCESS STATE ── */
+  .success-state {
+    display: none; text-align: center; padding: 32px 16px;
+  }
+  .success-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--green-pale); border: 2px solid var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .success-icon svg { width: 24px; height: 24px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .success-title { font-size: 18px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .success-desc { font-size: 14px; color: var(--ink-3); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    h1 { font-size: 38px; letter-spacing: -1.5px; }
+    .hero-sub { font-size: 16px; }
+    .hero-stats { gap: 24px; }
+    .stat-divider { display: none; }
+    .section { padding: 64px 20px; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .problem-card:nth-child(odd) { border-right: none; }
+    .problem-card:nth-child(1), .problem-card:nth-child(2) { border-bottom: 1px solid var(--cream-3); }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-card:first-child, .feature-card:last-child { border-radius: 2px; }
+    .preview-stats { grid-template-columns: 1fr 1fr; }
+    .who-grid { grid-template-columns: 1fr; }
+    .waitlist-inner { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 36px 20px; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Alkes<span>Track</span></div>
+  <div class="nav-links">
+    <a href="#masalah">Masalah</a>
+    <a href="#fitur">Fitur</a>
+    <a href="#untuk-siapa">Untuk siapa</a>
+    <a href="#waitlist" class="nav-cta">Daftar Early Access</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Membuka early access — terbatas 50 perusahaan pertama
+    </div>
+    <h1>Izin edar alkes Anda,<br><em>tak pernah lagi</em><br>terlewat.</h1>
+    <p class="hero-sub">AlkesTrack mengelola seluruh portofolio sertifikasi alat kesehatan Anda — dari NIE, CDAKB, hingga notifikasi kadaluarsa otomatis.</p>
+    <div class="hero-cta-group">
+      <a href="#waitlist" class="btn-primary">Daftar Early Access →</a>
+      <a href="#fitur" class="btn-secondary">Lihat fitur</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">34</div>
+        <div class="hero-stat-label">provinsi di Indonesia</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2.800+</div>
+        <div class="hero-stat-label">rumah sakit aktif</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">0</div>
+        <div class="hero-stat-label">platform tracking lokal yang ada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section" id="masalah">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-tag">Masalah yang kami selesaikan</div>
+      <h2 class="section-title">Proses manual yang<br>terlalu berisiko.</h2>
+      <p class="section-sub">Tanpa sistem yang tepat, izin edar kadaluarsa bukan pertanyaan "apakah" — tapi "kapan".</p>
+    </div>
+    <div class="problem-grid fade-in">
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="problem-title">Tidak ada notifikasi kadaluarsa</div>
+        <div class="problem-desc">Izin edar NIE baru ketahuan habis saat audit atau saat pelanggan komplain — bukan sebelumnya. Proses perpanjangan jadi panik.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="problem-title">Dokumen tersebar di mana-mana</div>
+        <div class="problem-desc">Berkas NIE, CDAKB, dan laporan distribusi disimpan di berbagai folder, email, dan komputer berbeda. Tidak ada satu sumber kebenaran.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="problem-title">Tidak bisa verifikasi alkes sebelum beli</div>
+        <div class="problem-desc">Rumah sakit dan distributor tidak punya cara cepat untuk memastikan alkes yang dibeli masih punya izin edar aktif — tanpa telepon dulu ke produsen.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="problem-title">Tidak ada dashboard terpadu</div>
+        <div class="problem-desc">Portal pemerintah (e-Regalkes, Info Alkes) hanya untuk cek dan submit — bukan untuk mengelola. Tidak ada ringkasan, tidak ada filter, tidak ada laporan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features-bg" id="fitur">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-tag">Tiga fitur inti MVP</div>
+      <h2 class="section-title" style="color:#fff">Satu platform.<br>Tiga hal yang mengubah cara kerja Anda.</h2>
+      <p class="section-sub">Dirancang khusus untuk ekosistem regulasi alkes Indonesia — bukan adaptasi produk luar negeri.</p>
+    </div>
+    <div class="features-grid fade-in">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <div class="feature-title">Dashboard portofolio izin edar</div>
+        <div class="feature-desc">Semua produk, semua status NIE, dalam satu layar. Warna merah, kuning, hijau — Anda tahu mana yang butuh tindakan hari ini tanpa membuka satu pun dokumen.</div>
+        <span class="feature-tag">Untuk produsen & importir</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <div class="feature-title">Notifikasi otomatis H-90, H-30, H-7</div>
+        <div class="feature-desc">Sistem yang mengingat, bukan orang. Pengingat dikirim via email dan WhatsApp ke penanggung jawab, jauh sebelum izin edar habis.</div>
+        <span class="feature-tag">Untuk semua stakeholder</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <div class="feature-title">Otomasi pengisian dokumen CDAKB & izin edar</div>
+        <div class="feature-desc">Tidak perlu isi ulang data yang sama berulang kali. AlkesTrack mengisi otomatis formulir CDAKB, NIE, dan dokumen pengajuan lainnya berdasarkan data produk yang sudah tersimpan — hemat waktu, minim kesalahan.</div>
+        <span class="feature-tag">Untuk produsen & distributor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section class="section preview-section">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-tag">Tampilan produk</div>
+      <h2 class="section-title">Seperti ini tampilan<br>dashboard Anda.</h2>
+      <p class="section-sub">Dirancang untuk manajer yang sibuk — bukan untuk engineer. Tidak ada jargon, tidak ada konfigurasi rumit.</p>
+    </div>
+    <div class="preview-wrap fade-in">
+      <div class="preview-bar">
+        <div class="dot" style="background:#ff5f57"></div>
+        <div class="dot" style="background:#febc2e"></div>
+        <div class="dot" style="background:#28c840"></div>
+        <div class="preview-title-bar">AlkesTrack — Dashboard Portofolio Izin Edar</div>
+      </div>
+      <div class="preview-body">
+        <div class="preview-stats">
+          <div class="pstat">
+            <div class="pstat-label">Total produk terdaftar</div>
+            <div class="pstat-val" style="color:var(--ink)">47</div>
+            <div class="pstat-sub" style="color:var(--ink-4)">produk aktif</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-label">Perlu tindakan segera</div>
+            <div class="pstat-val" style="color:var(--red)">3</div>
+            <div class="pstat-sub" style="color:var(--red)">kadaluarsa &lt; 30 hari</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-label">Perhatian dalam 90 hari</div>
+            <div class="pstat-val" style="color:var(--amber)">8</div>
+            <div class="pstat-sub" style="color:var(--amber)">perlu mulai diurus</div>
+          </div>
+        </div>
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>Nama produk</th>
+              <th>No. NIE</th>
+              <th>Kadaluarsa</th>
+              <th>Sisa</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tensimeter Digital XT-200</td>
+              <td style="color:var(--ink-4);font-size:12px">AKL-20201234567</td>
+              <td>12 Apr 2026</td>
+              <td style="color:var(--red);font-weight:500">14 hari</td>
+              <td><span class="pill pill-red">Kritis</span></td>
+            </tr>
+            <tr>
+              <td>Pulse Oximeter PO-100</td>
+              <td style="color:var(--ink-4);font-size:12px">AKL-20209876543</td>
+              <td>28 Apr 2026</td>
+              <td style="color:var(--red);font-weight:500">30 hari</td>
+              <td><span class="pill pill-red">Kritis</span></td>
+            </tr>
+            <tr>
+              <td>Stetoskop Kardiologi K-3</td>
+              <td style="color:var(--ink-4);font-size:12px">AKL-20211122334</td>
+              <td>15 Jun 2026</td>
+              <td style="color:var(--amber);font-weight:500">78 hari</td>
+              <td><span class="pill pill-amber">Perhatian</span></td>
+            </tr>
+            <tr>
+              <td>Nebulizer NB-Pro</td>
+              <td style="color:var(--ink-4);font-size:12px">AKL-20215544332</td>
+              <td>30 Sep 2026</td>
+              <td style="color:var(--ink-3)">185 hari</td>
+              <td><span class="pill pill-green">Aman</span></td>
+            </tr>
+            <tr>
+              <td>Glucometer GT-500</td>
+              <td style="color:var(--ink-4);font-size:12px">AKL-20218877665</td>
+              <td>14 Jan 2027</td>
+              <td style="color:var(--ink-3)">291 hari</td>
+              <td><span class="pill pill-green">Aman</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section class="section" id="untuk-siapa">
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-tag">Untuk siapa</div>
+      <h2 class="section-title">Satu platform untuk<br>seluruh ekosistem alkes.</h2>
+      <p class="section-sub">Setiap pihak punya kebutuhan berbeda. AlkesTrack menyesuaikan fitur berdasarkan peran Anda.</p>
+    </div>
+    <div class="who-grid fade-in">
+      <div class="who-card">
+        <div class="who-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="who-title">Produsen & importir alkes</div>
+        <div class="who-desc">Kelola seluruh portofolio produk dalam satu tempat, tanpa cek manual ke e-Regalkes lagi.</div>
+        <ul class="who-list">
+          <li>Dashboard status semua NIE</li>
+          <li>Notifikasi kadaluarsa otomatis</li>
+          <li>Upload & simpan dokumen perizinan</li>
+          <li>Pantau status pengajuan perpanjangan</li>
+        </ul>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="who-title">Rumah sakit & klinik</div>
+        <div class="who-desc">Verifikasi alkes sebelum terima barang, dan siapkan laporan kepatuhan untuk akreditasi tanpa kerja ekstra.</div>
+        <ul class="who-list">
+          <li>Cek status izin edar produk secara cepat</li>
+          <li>Inventaris alkes aktif per unit</li>
+          <li>Alert jika ada recall produk</li>
+          <li>Laporan siap akreditasi SNARS</li>
+        </ul>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><line x1="13" y1="16" x2="17" y2="16"/></svg>
+        </div>
+        <div class="who-title">Distributor alkes</div>
+        <div class="who-desc">Pastikan setiap produk yang didistribusikan masih punya izin aktif — lindungi bisnis Anda dari risiko hukum.</div>
+        <ul class="who-list">
+          <li>Tracking rantai distribusi</li>
+          <li>Otomasi pengisian dokumen CDAKB</li>
+          <li>Manajemen stok & kadaluarsa</li>
+          <li>Laporan distribusi otomatis</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="section waitlist-section" id="waitlist">
+  <div class="waitlist-bg"></div>
+  <div class="section-inner">
+    <div class="waitlist-inner">
+      <div class="fade-in">
+        <div class="section-tag">Early access — terbatas</div>
+        <h2 class="section-title">Jadilah yang<br>pertama.</h2>
+        <p class="section-sub">Kami membuka akses awal untuk 50 perusahaan pertama. Early adopter mendapat harga spesial dan akses langsung ke tim produk kami.</p>
+        <div class="waitlist-benefits" style="margin-top:40px">
+          <div class="wb-item">
+            <div class="wb-num">01</div>
+            <div>
+              <div class="wb-title">Harga early adopter — diskon 40%</div>
+              <div class="wb-desc">Dikunci selamanya selama Anda berlangganan. Tidak naik meski harga publik naik.</div>
+            </div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-num">02</div>
+            <div>
+              <div class="wb-title">Onboarding personal dari tim kami</div>
+              <div class="wb-desc">Kami bantu setup dan input data produk Anda — tidak perlu khawatir soal migrasi.</div>
+            </div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-num">03</div>
+            <div>
+              <div class="wb-title">Akses langsung ke roadmap produk</div>
+              <div class="wb-desc">Suara Anda menentukan fitur apa yang dibangun selanjutnya. Bukan sekadar pengguna, tapi mitra.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="waitlist-form-wrap" id="form-wrap">
+          <div class="form-title">Daftar early access</div>
+          <div class="form-sub">Gratis. Tidak ada kartu kredit. Kami hubungi dalam 3 hari kerja.</div>
+          <div class="form-group">
+            <label class="form-label">Nama lengkap</label>
+            <input class="form-input" type="text" id="f-name" placeholder="Budi Santoso">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email kantor</label>
+            <input class="form-input" type="email" id="f-email" placeholder="budi@perusahaan.co.id">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama perusahaan</label>
+            <input class="form-input" type="text" id="f-company" placeholder="PT Medika Nusantara">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Peran Anda</label>
+            <select class="form-select" id="f-role">
+              <option value="">Pilih peran...</option>
+              <option>Produsen alkes</option>
+              <option>Importir alkes</option>
+              <option>Distributor alkes</option>
+              <option>Rumah sakit / klinik</option>
+              <option>Regulator / pemerintah</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Daftar sekarang →</button>
+          <div class="form-note">Dengan mendaftar, Anda setuju dihubungi oleh tim AlkesTrack. Data Anda tidak akan dibagikan ke pihak ketiga.</div>
+        </div>
+        <div class="success-state" id="success-wrap">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="success-title">Pendaftaran berhasil!</div>
+          <div class="success-desc" id="success-msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AlkesTrack</div>
+  <div class="footer-note">© 2025 AlkesTrack. Dibuat untuk industri alkes Indonesia.</div>
+  <div class="footer-links">
+    <a href="#masalah">Masalah</a>
+    <a href="#fitur">Fitur</a>
+    <a href="#waitlist">Early Access</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const company = document.getElementById('f-company').value.trim();
+    const role = document.getElementById('f-role').value;
+
+    if (!name || !email || !company || !role) {
+      alert('Mohon lengkapi semua kolom sebelum mendaftar.');
+      return;
+    }
+    if (!email.includes('@') || !email.includes('.')) {
+      alert('Alamat email tidak valid.');
+      return;
+    }
+
+    document.getElementById('form-wrap').style.display = 'none';
+    const s = document.getElementById('success-wrap');
+    s.style.display = 'block';
+    document.getElementById('success-msg').textContent =
+      'Terima kasih, ' + name + '! Tim kami akan menghubungi ' + email + ' dalam 3 hari kerja. Anda mendapat slot early access untuk ' + company + '.';
+  }
+</script>
+</body>
+</html>
